@@ -4,21 +4,38 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    '@slidev/cli':
+      specifier: ^53.2.1
+      version: 53.2.1
+    '@slidev/theme-default':
+      specifier: ^0.25.0
+      version: 0.25.0
+    '@slidev/theme-seriph':
+      specifier: ^0.25.0
+      version: 0.25.0
+    vue:
+      specifier: ^3.5.33
+      version: 3.5.47
+
 importers:
 
-  .:
+  .: {}
+
+  ai-engineering-workflow:
     dependencies:
       '@slidev/cli':
-        specifier: ^53.2.1
+        specifier: 'catalog:'
         version: 53.2.1(@nuxt/kit@3.21.11)(@oxc-project/types@0.161.0)(@types/markdown-it@14.2.0)(@types/node@22.20.8)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.9))(srvx@1.0.9)(vite@8.4.2(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.47)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.9))(lightningcss@1.33.0)(markdown-it@15.0.3)(oxc-parser@0.153.0)(postcss@8.5.34)(rolldown@1.4.0)(srvx@1.0.9)
       '@slidev/theme-default':
-        specifier: latest
+        specifier: 'catalog:'
         version: 0.25.0
       '@slidev/theme-seriph':
-        specifier: latest
+        specifier: 'catalog:'
         version: 0.25.0
       vue:
-        specifier: ^3.5.33
+        specifier: 'catalog:'
         version: 3.5.47(typescript@6.0.3)
 
 packages:

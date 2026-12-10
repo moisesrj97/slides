@@ -1,0 +1,14 @@
+packages:
+  - '*'
+
+shamefullyHoist: true
+
+# playwright-chromium (pulled in for `slidev export`) downloads its browser in a postinstall script.
+onlyBuiltDependencies:
+  - playwright-chromium
+
+catalog:
+  '@slidev/cli': ^53.2.1
+  '@slidev/theme-default': ^0.25.0
+  '@slidev/theme-seriph': ^0.25.0
+  vue: ^3.5.33
