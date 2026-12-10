@@ -1,5 +1,12 @@
 {
   "name": "slides",
   "private": true,
-  "packageManager": "pnpm@10.11.0"
+  "type": "module",
+  "packageManager": "pnpm@10.11.0",
+  "scripts": {
+    "dev": "node scripts/deck.mjs dev",
+    "build": "node scripts/deck.mjs build",
+    "export": "node scripts/deck.mjs export",
+    "test": "node --test \"scripts/*.test.mjs\""
+  }
 }

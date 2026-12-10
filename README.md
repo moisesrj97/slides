@@ -4,10 +4,12 @@ My [Slidev](https://sli.dev) presentations, one folder per deck, sharing one pnp
 
 ```sh
 pnpm install
-pnpm --filter <deck> dev      # e.g. pnpm --filter ai-engineering-workflow dev
-pnpm --filter <deck> build
-pnpm --filter <deck> export
+pnpm dev <deck>       # e.g. pnpm dev ai-engineering-workflow
+pnpm build <deck>
+pnpm export <deck>
 ```
+
+The deck name can be omitted while there is only one. Extra flags go through to Slidev: `pnpm dev <deck> --port 4000`.
 
 ## New deck
 

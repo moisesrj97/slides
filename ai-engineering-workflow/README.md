@@ -1,3 +1,3 @@
 # AI engineering workflow
 
-From the repo root: `pnpm --filter ai-engineering-workflow dev`, then visit <http://localhost:3030>.
+From the repo root: `pnpm dev ai-engineering-workflow`, then visit <http://localhost:3030>.
