@@ -55,6 +55,8 @@ Rellenos siempre en el tono pastel, nunca en el color de trazo.
 
 Las tres están en Google Fonts y Slidev las carga desde el frontmatter. Las fuentes manuscritas cansan en bloques largos: por eso la regla de las 6 líneas. Títulos de diapositiva discretos arriba a la izquierda (`h1` 2rem, `h2` 1.5rem); solo la portada lleva título grande. Sin mayúsculas sostenidas.
 
+Para abrir una sección con el título en grande: `<StageTitle>Título</StageTitle>` (con `title:` en el frontmatter de la slide para el índice). Arranca centrado, el clic 1 lo lleva a la esquina y el contenido empieza en `v-click="2"`.
+
 ## Énfasis: `v-mark`
 
 Slidev trae `v-mark` (rough-notation), que dibuja el énfasis a mano y además se anima con el clic:
