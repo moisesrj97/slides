@@ -1,0 +1,84 @@
+:root {
+  --wb-paper: #fdfcf8;
+  --wb-grid: #e4e2dc;
+  --wb-ink: #1e1e1e;
+  --wb-ink-soft: #6b6b6b;
+  --wb-code: #f5f3ee;
+
+  --wb-blue: #1971c2;
+  --wb-blue-fill: #d0ebff;
+  --wb-red: #e03131;
+  --wb-red-fill: #ffe3e3;
+  --wb-green: #2f9e44;
+  --wb-green-fill: #d3f9d8;
+  --wb-orange: #f08c00;
+  --wb-orange-fill: #fff3bf;
+  --wb-violet: #6741d9;
+  --wb-violet-fill: #e5dbff;
+
+  /* Asymmetric radii read as a hand-drawn box rather than a rounded rectangle. */
+  --wb-sketch-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+
+.slidev-layout {
+  color: var(--wb-ink);
+  background-color: var(--wb-paper);
+  background-image: radial-gradient(var(--wb-grid) 1.2px, transparent 1.2px);
+  /* The default theme's cover layout sets cover/no-repeat inline, which hides the grid. */
+  background-size: 24px 24px !important;
+  background-repeat: repeat !important;
+  background-position: 0 0 !important;
+}
+
+.slidev-layout h1 {
+  font-size: 2.75rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.slidev-layout h2 {
+  font-size: 1.9rem;
+  font-weight: 600;
+}
+
+.slidev-layout h1 + p {
+  color: var(--wb-ink-soft);
+  opacity: 1;
+}
+
+.slidev-layout a {
+  color: var(--wb-blue);
+  border-bottom: 2px dashed currentColor;
+}
+
+.slidev-layout .slidev-code {
+  background: var(--wb-code) !important;
+  border: 2px solid var(--wb-ink);
+  border-radius: var(--wb-sketch-radius);
+  box-shadow: none;
+  padding: 1rem 1.25rem;
+}
+
+.slidev-layout :not(pre) > code {
+  background: var(--wb-code);
+  border-radius: 4px;
+  padding: 0.1em 0.3em;
+}
+
+.wb-box {
+  border: 2.5px solid var(--wb-ink);
+  border-radius: var(--wb-sketch-radius);
+  padding: 0.75rem 1.25rem;
+}
+
+.wb-box.blue { border-color: var(--wb-blue); background: var(--wb-blue-fill); }
+.wb-box.red { border-color: var(--wb-red); background: var(--wb-red-fill); }
+.wb-box.green { border-color: var(--wb-green); background: var(--wb-green-fill); }
+.wb-box.orange { border-color: var(--wb-orange); background: var(--wb-orange-fill); }
+.wb-box.violet { border-color: var(--wb-violet); background: var(--wb-violet-fill); }
+
+.wb-note {
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  color: var(--wb-ink-soft);
+}

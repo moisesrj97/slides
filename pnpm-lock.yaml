@@ -12,9 +12,6 @@ catalogs:
     '@slidev/theme-default':
       specifier: ^0.25.0
       version: 0.25.0
-    '@slidev/theme-seriph':
-      specifier: ^0.25.0
-      version: 0.25.0
     vue:
       specifier: ^3.5.33
       version: 3.5.47
@@ -29,9 +26,6 @@ importers:
         specifier: 'catalog:'
         version: 53.2.1(@nuxt/kit@3.21.11)(@oxc-project/types@0.161.0)(@types/markdown-it@14.2.0)(@types/node@22.20.8)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.9))(srvx@1.0.9)(vite@8.4.2(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.47)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.9))(lightningcss@1.33.0)(markdown-it@15.0.3)(oxc-parser@0.153.0)(postcss@8.5.34)(rolldown@1.4.0)(srvx@1.0.9)
       '@slidev/theme-default':
-        specifier: 'catalog:'
-        version: 0.25.0
-      '@slidev/theme-seriph':
         specifier: 'catalog:'
         version: 0.25.0
       vue:
@@ -680,10 +674,6 @@ packages:
 
   '@slidev/theme-default@0.25.0':
     resolution: {integrity: sha512-iWvthH1Ny+i6gTwRnEeeU+EiqsHC56UdEO45bqLSNmymRAOWkKUJ/M0o7iahLzHSXsiPu71B7C715WxqjXk2hw==}
-    engines: {node: '>=14.0.0', slidev: '>=v0.47.0'}
-
-  '@slidev/theme-seriph@0.25.0':
-    resolution: {integrity: sha512-PnFQbn4I70+/cVie5iAr0Im6sYvnwjkO7Yj5KonTyJZFFJFytckLTrD3ijft/J4cRnz7OmSzTyQKNX1FN/x0YQ==}
     engines: {node: '>=14.0.0', slidev: '>=v0.47.0'}
 
   '@slidev/types@0.47.5':
@@ -3802,12 +3792,6 @@ snapshots:
       roughjs: 4.6.6
 
   '@slidev/theme-default@0.25.0':
-    dependencies:
-      '@slidev/types': 0.47.5
-      codemirror-theme-vars: 0.1.2
-      prism-theme-vars: 0.2.5
-
-  '@slidev/theme-seriph@0.25.0':
     dependencies:
       '@slidev/types': 0.47.5
       codemirror-theme-vars: 0.1.2
