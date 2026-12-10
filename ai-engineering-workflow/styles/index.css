@@ -21,6 +21,7 @@
 }
 
 .slidev-layout {
+  padding: 1.75rem 2.5rem;
   color: var(--wb-ink);
   background-color: var(--wb-paper);
   background-image: radial-gradient(var(--wb-grid) 1.2px, transparent 1.2px);
@@ -31,13 +32,13 @@
 }
 
 .slidev-layout h1 {
-  font-size: 2.75rem;
+  font-size: 2rem;
   font-weight: 600;
   line-height: 1.15;
 }
 
 .slidev-layout h2 {
-  font-size: 1.9rem;
+  font-size: 1.5rem;
   font-weight: 600;
 }
 

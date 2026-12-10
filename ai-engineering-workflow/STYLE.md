@@ -53,7 +53,7 @@ Rellenos siempre en el tono pastel, nunca en el color de trazo.
 | Anotaciones al margen | Caveat | `fonts.serif` (clase `font-serif`) |
 | Código | JetBrains Mono | `fonts.mono` |
 
-Las tres están en Google Fonts y Slidev las carga desde el frontmatter. Las fuentes manuscritas cansan en bloques largos: por eso la regla de las 6 líneas. Títulos grandes (≥ 2.5rem), sin mayúsculas sostenidas.
+Las tres están en Google Fonts y Slidev las carga desde el frontmatter. Las fuentes manuscritas cansan en bloques largos: por eso la regla de las 6 líneas. Títulos de diapositiva discretos arriba a la izquierda (`h1` 2rem, `h2` 1.5rem); solo la portada lleva título grande. Sin mayúsculas sostenidas.
 
 ## Énfasis: `v-mark`
 
@@ -69,6 +69,8 @@ Esto <span v-mark.circle.orange>falla</span>
 Tipos: `underline`, `circle`, `box`, `highlight`, `strike-through`, `crossed-off`, `bracket`. Uno o dos por diapositiva; si todo está marcado, nada lo está.
 
 Los modificadores de color (`.blue`, `.red`, `.purple`…) usan la paleta de UnoCSS, no la de arriba. Para el tono exacto: `v-mark="{ type: 'circle', color: '#f08c00' }"`.
+
+Ojo: dentro de elementos que aparecen con `v-click`, `v-mark` puede medir mal y dibujar desplazado. Ahí, mejor un trazo SVG propio con `v-click` (como el círculo rojo de "The beginning"), y `SketchArrow` para flechas.
 
 ## Diagramas
 
