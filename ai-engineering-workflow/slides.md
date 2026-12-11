@@ -1257,3 +1257,854 @@ title: Friction
   width: 3rem;
 }
 </style>
+
+---
+title: The spark
+clicks: 3
+---
+
+<div class="spark-chart">
+  <svg viewBox="0 0 640 330" fill="none">
+    <path d="M 50 20 L 50 280 L 610 280" stroke="var(--wb-ink)" stroke-width="2.5" stroke-linecap="round" />
+    <text x="600" y="306" text-anchor="end" class="axis">time</text>
+    <g :class="{ drawn: $clicks >= 1 }">
+      <path class="line" pathLength="1" d="M 60 262 C 220 250 330 150 520 52" stroke="var(--wb-violet)" stroke-width="4" stroke-linecap="round" />
+      <text x="525" y="38" text-anchor="end" class="label ai">code written by AI</text>
+      <path class="line" pathLength="1" d="M 60 62 C 220 70 360 170 500 228" stroke="var(--wb-ink-soft)" stroke-width="4" stroke-linecap="round" />
+      <text x="70" y="44" class="label craft">my excitement</text>
+    </g>
+    <g :class="{ drawn: $clicks >= 2 }">
+      <path class="line slow" pathLength="1" d="M 500 228 C 530 210 550 140 585 70" stroke="var(--wb-orange)" stroke-width="5" stroke-linecap="round" />
+      <path class="flash" d="M 500 204 L 500 190 M 500 252 L 500 266 M 476 228 L 462 228 M 524 228 L 538 228 M 483 211 L 473 201 M 517 245 L 527 255 M 483 245 L 473 255 M 517 211 L 527 201" stroke="var(--wb-orange)" stroke-width="3.5" stroke-linecap="round" />
+      <path class="flash" d="M 585 70 L 572 76 M 585 70 L 589 84" stroke="var(--wb-orange)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </svg>
+  <p class="spark-note" :class="{ shown: $clicks >= 3 }">…until wanting to do it better lit the spark again</p>
+</div>
+
+<style>
+.spark-chart {
+  position: relative;
+  width: 40rem;
+  margin: 2.5rem auto 0;
+}
+.spark-chart svg {
+  width: 100%;
+}
+.axis,
+.label {
+  font-family: 'Caveat', cursive;
+  stroke: none;
+}
+.axis {
+  font-size: 22px;
+  fill: var(--wb-ink-soft);
+}
+.label {
+  font-size: 30px;
+}
+.label.ai {
+  fill: var(--wb-violet);
+}
+.label.craft {
+  fill: var(--wb-ink-soft);
+}
+/* The round linecap leaves a dot where an undrawn line ends, so it is also hidden. */
+.line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: stroke-dashoffset 1.4s ease, opacity 0.1s;
+}
+.line.slow {
+  transition-duration: 0.9s, 0.1s;
+  transition-delay: 0.2s;
+}
+.label,
+.flash {
+  opacity: 0;
+  transition: opacity 0.4s ease 0.9s;
+}
+.drawn .line {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+.drawn .label,
+.drawn .flash {
+  opacity: 1;
+}
+.spark-note {
+  position: absolute;
+  right: -2rem;
+  bottom: -1.5rem;
+  margin: 0;
+  font-family: 'Caveat', cursive;
+  font-size: 2.2rem;
+  color: var(--wb-orange);
+  white-space: nowrap;
+  rotate: -3deg;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.spark-note.shown {
+  opacity: 1;
+}
+</style>
+
+---
+title: The review loop
+---
+
+<StageTitle>The review loop</StageTitle>
+
+<div class="loop-flow" :class="{ dim: $clicks >= 8 }">
+  <div v-click="2" class="wb-box violet spec">
+    <span class="spec-title">spec</span>
+    <div class="row"><i /><span style="width: 85%" /></div>
+    <div class="row"><i /><span style="width: 60%" /></div>
+    <div class="row"><i /><span style="width: 75%" /></div>
+  </div>
+  <div v-click="3" class="flex items-center gap-3">
+    <div class="skill-step">
+      <SketchArrow :width="130" />
+      <span class="origin"><code>/implement-spec-in-stack</code><em>no longer exists</em></span>
+    </div>
+    <div class="wb-box green feature">
+      <span style="width: 90%" />
+      <span style="width: 70%" />
+      <span style="width: 80%" />
+      <svg class="done" viewBox="0 0 40 32" fill="none">
+        <path d="M 4 17 L 14 27 L 36 4" stroke="var(--wb-green)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+  <div v-click="4" class="flex items-center gap-3">
+    <SketchArrow :width="60" />
+    <div class="debate">
+      <div class="agent">
+        <div class="wb-box violet face">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="20" cy="20" r="12" stroke="var(--wb-violet)" stroke-width="3.5" />
+            <path d="M 29 29 L 42 42" stroke="var(--wb-violet)" stroke-width="4" stroke-linecap="round" />
+          </svg>
+        </div>
+        <span class="role">reviewer</span>
+      </div>
+      <div class="exchange">
+        <svg viewBox="0 0 140 110" fill="none">
+          <path d="M 10 42 Q 70 4 130 42" stroke="var(--wb-red)" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M 116 38 L 130 42 L 124 28" stroke="var(--wb-red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 130 68 Q 70 106 10 68" stroke="var(--wb-ink)" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M 24 72 L 10 68 L 16 82" stroke="var(--wb-ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="say attack">bug!</span>
+        <span class="say defend">not a bug</span>
+        <span v-click="5" class="rounds">×5</span>
+      </div>
+      <div class="agent">
+        <div class="wb-box violet face">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M 24 5 L 40 11 C 40 26 35 37 24 43 C 13 37 8 26 8 11 Z" stroke="var(--wb-violet)" stroke-width="3.5" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <span class="role">defender</span>
+      </div>
+      <p class="until">…until both agree</p>
+    </div>
+  </div>
+  <div v-click="5" class="flex items-center gap-3">
+    <SketchArrow :width="60" />
+    <div class="fixes">
+      <span v-for="n in 5" :key="n" class="fix">fix #{{ n }}</span>
+      <svg v-click="7" class="strike" viewBox="0 0 100 160" fill="none" preserveAspectRatio="none">
+        <path d="M 8 10 L 92 150 M 92 12 L 10 148" stroke="var(--wb-red)" stroke-width="5" stroke-linecap="round" />
+      </svg>
+      <span v-click="7" class="reverted">reverted</span>
+    </div>
+  </div>
+</div>
+
+<p v-click="[6, 7]" class="wb-note verdict potential collapse-hidden">this has potential!</p>
+<p v-click="[7, 8]" class="wb-note verdict creep collapse-hidden">…both agreed it was all scope creep, born from an older problem</p>
+
+<div v-click="8" class="lessons">
+  <div class="wb-box green lesson">
+    Reviewing in a loop works
+    <span class="credit">— backed by ideas from mega.dev</span>
+  </div>
+  <div class="wb-box red lesson">
+    Risk: scope creep
+  </div>
+</div>
+
+<style>
+.collapse-hidden.slidev-vclick-hidden {
+  display: none;
+}
+.loop-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 9rem;
+  zoom: 0.85;
+  transition: opacity 0.5s ease;
+}
+.loop-flow.dim {
+  opacity: 0.2;
+}
+.spec {
+  position: relative;
+  width: 7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem 0.8rem;
+}
+.spec-title {
+  font-family: 'Caveat', cursive;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--wb-violet);
+}
+.skill-step {
+  position: relative;
+}
+.feature {
+  position: relative;
+  width: 7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.feature span {
+  height: 0.45rem;
+  border-radius: 999px;
+  background: #a9e3b4;
+}
+.origin {
+  position: absolute;
+  bottom: calc(100% + 2.6rem);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+}
+.origin code {
+  padding: 0.1rem 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  color: var(--wb-violet);
+  background: none;
+  border: 2px dashed var(--wb-violet);
+  border-radius: var(--wb-sketch-radius);
+}
+.origin em {
+  order: -1;
+  font-family: 'Caveat', cursive;
+  font-style: normal;
+  font-size: 1.2rem;
+  line-height: 1.1;
+  color: var(--wb-ink-soft);
+  rotate: -4deg;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.row i {
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 2px solid var(--wb-violet);
+  border-radius: 2px;
+}
+.row span {
+  height: 0.35rem;
+  border-radius: 999px;
+  background: #c9b8f5;
+}
+.done {
+  position: absolute;
+  right: -1.1rem;
+  top: -1.3rem;
+  width: 2.3rem;
+}
+.debate {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.agent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+.face {
+  padding: 0.7rem;
+}
+.face svg {
+  width: 3rem;
+  height: 3rem;
+}
+.role {
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.exchange {
+  position: relative;
+  width: 9rem;
+  margin-bottom: 1.8rem;
+}
+.say {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  font-family: 'Caveat', cursive;
+  font-size: 1.4rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+.attack {
+  top: -1.1rem;
+  color: var(--wb-red);
+}
+.defend {
+  bottom: -0.9rem;
+}
+.rounds {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  font-family: 'Caveat', cursive;
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.until {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: 50%;
+  translate: -50% 0;
+  margin: 0;
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  color: var(--wb-ink-soft);
+  white-space: nowrap;
+}
+.fixes {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.fix {
+  padding: 0.1rem 0.6rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  border: 2px solid var(--wb-ink);
+  border-radius: var(--wb-sketch-radius);
+}
+.strike {
+  position: absolute;
+  inset: -0.4rem -0.6rem;
+  width: calc(100% + 1.2rem);
+  height: calc(100% + 0.8rem);
+}
+.reverted {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  rotate: -12deg;
+  padding: 0.1rem 0.6rem;
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: var(--wb-red);
+  border: 2.5px solid var(--wb-red);
+  border-radius: var(--wb-sketch-radius);
+  background: var(--wb-red-fill);
+}
+.verdict {
+  position: absolute;
+  right: 2.5rem;
+  bottom: 2rem;
+  margin: 0;
+  font-size: 2rem;
+  rotate: -2deg;
+}
+.potential {
+  color: var(--wb-green);
+}
+.creep {
+  max-width: 34rem;
+  text-align: right;
+  text-wrap: balance;
+  line-height: 1.1;
+}
+.lessons {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5rem;
+}
+.lesson {
+  border-radius: 1.4rem 0.6rem 1.2rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 1.75rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+.lesson:first-child {
+  rotate: -3deg;
+}
+.lesson:last-child {
+  rotate: 3deg;
+}
+.credit {
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--wb-ink-soft);
+}
+</style>
+
+---
+title: Can I trust it?
+---
+
+<StageTitle>Can I trust it?</StageTitle>
+
+<div class="intro" :class="{ gone: $clicks >= 4 }">
+  <div v-click="2" class="card" :class="{ solo: $clicks < 3 }">
+    <div class="browser">
+      <div class="bar"><i /><i /><i /><span>localhost:3000</span></div>
+      <div class="checks">
+        <div><b class="done" /><span style="width: 70%" /></div>
+        <div><b class="done" /><span style="width: 55%" /></div>
+        <div><b /><span style="width: 80%" /></div>
+        <div><b /><span style="width: 45%" /></div>
+      </div>
+    </div>
+    <p class="caption">I tested every feature by hand</p>
+  </div>
+  <div v-click="3" class="banter">
+    <div class="claude-spot">
+      <img src="/claude-logo.png" alt="Claude">
+      <span class="bubble ai">Done! Tested it,<br>works perfectly.</span>
+    </div>
+    <div class="me-spot">
+      <span class="bubble mine">Sure you did.</span>
+    </div>
+  </div>
+</div>
+
+<div class="trust">
+  <div class="ladder-col" :class="{ bare: $clicks < 4 }">
+    <span class="ladder-label">the trust ladder</span>
+    <div class="ladder">
+      <svg viewBox="0 0 120 300" fill="none">
+        <path d="M 22 6 L 18 296 M 98 4 L 102 294" stroke="var(--wb-ink)" stroke-width="4" stroke-linecap="round" />
+        <path d="M 21 40 L 99 38 M 20 92 L 100 90 M 20 144 L 100 143 M 19 196 L 101 194 M 19 248 L 101 247" stroke="var(--wb-ink)" stroke-width="3.5" stroke-linecap="round" />
+      </svg>
+      <img src="/me.png" alt="" class="climber" :class="{ hidden: $clicks < 3, talking: $clicks < 4, up: $clicks >= 9 }">
+    </div>
+    <span class="credit"><img src="/poteto.png" alt=""><img src="/matt-pocock.jpg" alt="">poteto & Matt Pocock</span>
+  </div>
+  <div class="stage">
+    <div class="ask" :class="{ gone: $clicks >= 7 }">
+      <p v-click="5" class="question">What do I need to trust it?</p>
+      <p v-click="6" class="answer">Evidence.</p>
+    </div>
+    <div class="tools" :class="{ gone: $clicks < 7 }">
+      <div class="kit">
+        <div class="term">
+          <code>$ dev:doctor</code>
+          <div><b>✓</b><span style="width: 70%" /></div>
+          <div><b>✓</b><span style="width: 50%" /></div>
+          <div><b>✓</b><span style="width: 60%" /></div>
+          <span class="pair">expanding an existing script made by a colleague<svg viewBox="0 0 60 50" fill="none"><path d="M 50 6 Q 20 8 14 40" stroke="var(--wb-ink-soft)" stroke-width="2.5" stroke-linecap="round" /><path d="M 6 30 L 14 42 L 22 31" stroke="var(--wb-ink-soft)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+        </div>
+        <div v-click="8" class="skill-card">
+          <code>/verify-local</code>
+          <b class="part">apps</b>
+          <b class="part">recipes</b>
+          <b class="part">known issues</b>
+        </div>
+      </div>
+      <div v-click="9" class="flex items-center gap-3">
+        <SketchArrow :width="60" />
+        <div class="evidence">
+          <div class="proof">
+            <svg viewBox="0 0 48 36" fill="none">
+              <rect x="3" y="3" width="42" height="30" rx="3" stroke="var(--wb-green)" stroke-width="3" />
+              <path d="M 8 28 L 19 16 L 27 24 L 32 19 L 40 28" stroke="var(--wb-green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="34" cy="11" r="3" fill="var(--wb-green)" />
+            </svg>
+            <span>screenshots</span>
+          </div>
+          <div class="proof">
+            <svg viewBox="0 0 48 36" fill="none">
+              <rect x="3" y="3" width="42" height="30" rx="3" stroke="var(--wb-green)" stroke-width="3" />
+              <path d="M 19 11 L 31 18 L 19 25 Z" stroke="var(--wb-green)" stroke-width="3" stroke-linejoin="round" fill="var(--wb-green-fill)" />
+            </svg>
+            <span>videos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p v-click="10" class="wb-note coda">their PRs had better evidence than mine ever did</p>
+
+<style>
+.trust {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+.ladder-col {
+  flex: none;
+  width: 10rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+.ladder-label {
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.ladder {
+  position: relative;
+  width: 5.5rem;
+}
+.ladder svg {
+  width: 100%;
+}
+.climber {
+  position: absolute;
+  left: 50%;
+  bottom: -0.5rem;
+  width: 3.8rem;
+  translate: -50% 0;
+  transition: translate 1.2s ease, scale 1.2s ease, opacity 0.5s ease;
+}
+.climber.up {
+  translate: -50% -8.5rem;
+}
+.climber.talking {
+  translate: calc(-50% + 37.9rem) 0;
+  scale: 1.4;
+}
+.climber.hidden {
+  opacity: 0;
+}
+.ladder-label,
+.ladder svg,
+.credit {
+  transition: opacity 0.5s ease 0.6s;
+}
+.bare .ladder-label,
+.bare .ladder svg,
+.bare .credit {
+  opacity: 0;
+  transition-delay: 0s;
+}
+.intro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  padding-top: 3rem;
+  transition: opacity 0.5s ease;
+}
+.card {
+  transition: translate 0.6s ease, opacity 0.3s ease;
+}
+.card.solo {
+  translate: 9.8rem 0;
+}
+.card {
+  width: 15rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.caption {
+  margin: 1rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+.browser {
+  width: 11rem;
+  border: 2.5px solid var(--wb-ink);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.5rem;
+  border-bottom: 2px solid var(--wb-ink);
+  background: var(--wb-code);
+}
+.bar i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border: 1.5px solid var(--wb-ink);
+  border-radius: 50%;
+}
+.bar span {
+  margin-left: 0.4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+}
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.7rem 0.8rem 0.8rem;
+}
+.checks div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.checks b {
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--wb-ink);
+  border-radius: 3px;
+}
+.checks b.done {
+  background: linear-gradient(45deg, transparent 42%, var(--wb-red) 42%, var(--wb-red) 58%, transparent 58%),
+    linear-gradient(-45deg, transparent 42%, var(--wb-red) 42%, var(--wb-red) 58%, transparent 58%);
+}
+.checks span {
+  height: 0.35rem;
+  border-radius: 999px;
+  background: var(--wb-grid);
+}
+.banter {
+  display: flex;
+  align-items: flex-end;
+  gap: 5rem;
+  padding-top: 4rem;
+}
+.me-spot,
+.claude-spot {
+  position: relative;
+  width: 5.3rem;
+  height: 5.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.claude-spot img {
+  width: 4.2rem;
+}
+.bubble {
+  position: absolute;
+  bottom: calc(100% + 0.6rem);
+  padding: 0.35rem 0.8rem;
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  border: 2px solid var(--wb-ink);
+  background: var(--wb-paper);
+}
+.bubble.mine {
+  left: 1.5rem;
+  border-radius: 0.9rem 0.9rem 0.1rem 0.9rem;
+  rotate: -3deg;
+}
+.bubble.ai {
+  right: -1.5rem;
+  bottom: calc(100% + 3.4rem);
+  border-color: var(--wb-violet);
+  background: var(--wb-violet-fill);
+  border-radius: 0.9rem 0.9rem 0.9rem 0.1rem;
+  rotate: 2deg;
+}
+.credit {
+  display: flex;
+  align-items: center;
+  margin-top: 0.4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--wb-ink-soft);
+  white-space: nowrap;
+}
+.credit img {
+  width: 1.7rem;
+  height: 1.7rem;
+  object-fit: cover;
+  border: 2px solid var(--wb-ink);
+  border-radius: 50%;
+}
+.credit img + img {
+  margin-left: -0.5rem;
+  margin-right: 0.4rem;
+}
+.stage {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+}
+.ask,
+.tools {
+  grid-area: 1 / 1;
+  transition: opacity 0.5s ease;
+}
+.gone {
+  opacity: 0;
+}
+.ask {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.question {
+  margin: 0;
+  font-size: 2.2rem;
+}
+.answer {
+  margin: 0;
+  font-family: 'Caveat', cursive;
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--wb-green);
+  rotate: -3deg;
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.kit {
+  position: relative;
+  width: 19.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+.term {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.6rem 0.9rem 0.8rem;
+  border: 2.5px solid var(--wb-ink);
+  border-radius: 0.5rem;
+  background: var(--wb-code);
+}
+.term code,
+.skill-card code {
+  padding: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  background: none;
+}
+.term div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.term b {
+  font-size: 0.8rem;
+  color: var(--wb-green);
+}
+.term div span {
+  height: 0.35rem;
+  border-radius: 999px;
+  background: var(--wb-grid);
+}
+.pair {
+  position: absolute;
+  bottom: calc(100% + 1.3rem);
+  left: 7rem;
+  font-family: 'Caveat', cursive;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--wb-ink-soft);
+  white-space: nowrap;
+  rotate: -2deg;
+}
+.pair svg {
+  position: absolute;
+  right: 100%;
+  top: 0.2rem;
+  margin-right: 0.1rem;
+  width: 3rem;
+}
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.6rem 0.9rem 0.8rem;
+  border: 2.5px solid var(--wb-violet);
+  border-radius: var(--wb-sketch-radius);
+  background: var(--wb-violet-fill);
+}
+.skill-card code {
+  color: var(--wb-violet);
+}
+.part {
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--wb-violet);
+}
+.evidence {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.proof {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.6rem 1rem 0.4rem;
+  border: 2.5px solid var(--wb-green);
+  border-radius: var(--wb-sketch-radius);
+  background: var(--wb-green-fill);
+}
+.proof svg {
+  width: 3rem;
+}
+.proof span {
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.coda {
+  position: absolute;
+  right: 2.5rem;
+  bottom: 1.5rem;
+  margin: 0;
+  font-size: 2rem;
+}
+</style>
