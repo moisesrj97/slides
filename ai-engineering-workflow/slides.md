@@ -2320,3 +2320,277 @@ title: Don't stand still
   color: var(--wb-ink-soft);
 }
 </style>
+
+---
+title: Make them mine
+---
+
+<StageTitle>Make them mine</StageTitle>
+
+<div class="problems" :class="{ gone: $clicks >= 4 }">
+  <div v-click="2" class="card">
+    <div class="pic">
+      <span class="chip own">/retro-with-docs</span>
+      <SketchArrow :width="50" />
+      <span class="chip theirs"><img src="/matt-pocock.jpg" alt="">/grill-me</span>
+      <span class="tag">not mine!</span>
+    </div>
+    <p class="caption">Retros kept suggesting changes to skills that weren't mine</p>
+  </div>
+  <div v-click="3" class="card">
+    <div class="pic stack">
+      <span class="chip">/grill-me</span>
+      <span class="chip">/to-spec</span>
+      <span class="chip">/implement</span>
+      <svg class="crack" viewBox="0 0 40 120" fill="none">
+        <path d="M 22 2 L 12 34 L 26 52 L 10 84 L 24 118" stroke="var(--wb-red)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="tag">updated<br>upstream!</span>
+    </div>
+    <p class="caption">Upstream changes kept breaking my setup</p>
+  </div>
+</div>
+
+<div class="vendor" :class="{ gone: $clicks < 4 }">
+  <svg class="arcs" viewBox="0 0 736 352" fill="none">
+    <path d="M 236 200 L 470 200" stroke="var(--wb-ink)" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M 456 191 L 471 200 L 456 209" stroke="var(--wb-ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <g v-click="5">
+      <path d="M 610 320 L 610 268" stroke="var(--wb-violet)" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 601 281 L 610 267 L 619 281" stroke="var(--wb-violet)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g v-click="6">
+      <path d="M 130 120 Q 360 -30 590 120" stroke="var(--wb-ink-soft)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="8 8" />
+      <path d="M 574 117 L 591 121 L 585 104" stroke="var(--wb-ink-soft)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </svg>
+
+  <div class="upstream">
+    <span class="box-title">upstream</span>
+    <div class="author"><img src="/matt-pocock.jpg" alt="">mattpocock <b>×14</b></div>
+    <div class="author">overment <b>×1</b></div>
+    <div class="author">noel-lopez <b>×1</b></div>
+    <div class="author">cursor (pstack) <b>×1</b></div>
+  </div>
+
+  <div class="pull">
+    <span class="chip own">/pull-skill</span>
+    <span class="hint">copy · pin @sha · licence</span>
+  </div>
+
+  <div class="mine">
+    <span class="box-title">my skills repo</span>
+    <code>skills/upstream/</code>
+    <span class="count">17 skills, now mine</span>
+  </div>
+
+  <div v-click="5" class="retro-in">
+    <span class="chip own">/retro-digest</span>
+    <span class="hint">fixes them like my own</span>
+  </div>
+
+  <div v-click="6" class="sync">
+    <span class="chip own">/sync-upstream</span>
+    <span class="hint">upstream changes are ideas to weigh, not patches</span>
+  </div>
+</div>
+
+<style>
+.gone {
+  opacity: 0;
+  pointer-events: none;
+}
+.problems,
+.vendor {
+  transition: opacity 0.5s ease;
+}
+.problems {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  padding-top: 2rem;
+}
+.card {
+  width: 21rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.pic {
+  position: relative;
+  height: 9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.caption {
+  margin: 1rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+.chip {
+  flex: none;
+  width: max-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.6rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  border: 2px solid var(--wb-ink);
+  border-radius: var(--wb-sketch-radius);
+  background: var(--wb-paper);
+}
+.chip.own {
+  color: var(--wb-violet);
+  border-color: var(--wb-violet);
+  background: var(--wb-violet-fill);
+}
+.chip img {
+  width: 1.3rem;
+  height: 1.3rem;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.tag {
+  position: absolute;
+  padding: 0.2rem 0.6rem;
+  line-height: 1;
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 1.4rem;
+  color: var(--wb-red);
+  white-space: nowrap;
+  border: 2px solid var(--wb-red);
+  border-radius: var(--wb-sketch-radius);
+  background: var(--wb-red-fill);
+}
+.card:first-child .tag {
+  right: -0.5rem;
+  top: 1.2rem;
+  rotate: 6deg;
+}
+.stack {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-right: 6rem;
+}
+.crack {
+  position: absolute;
+  left: 1.6rem;
+  top: 1.2rem;
+  height: 6.5rem;
+}
+.stack .tag {
+  left: calc(100% + 1rem);
+  top: 50%;
+  translate: 0 -50%;
+  rotate: -6deg;
+}
+.vendor {
+  position: relative;
+  width: 46rem;
+  height: 22rem;
+  margin: 1rem auto 0;
+}
+.arcs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.upstream,
+.mine {
+  position: absolute;
+  top: 50%;
+  translate: 0 -40%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.7rem 1rem 0.9rem;
+  border: 2.5px solid var(--wb-ink);
+  border-radius: var(--wb-sketch-radius);
+}
+.upstream {
+  left: 0;
+  width: 14rem;
+  border-style: dashed;
+  border-color: var(--wb-ink-soft);
+}
+.mine {
+  right: 0;
+  width: 15rem;
+  align-items: center;
+  border-color: var(--wb-violet);
+  background: var(--wb-violet-fill);
+}
+.box-title {
+  font-family: 'Caveat', cursive;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--wb-ink-soft);
+}
+.mine .box-title {
+  color: var(--wb-violet);
+}
+.author {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+}
+.author b {
+  margin-left: auto;
+  font-weight: 600;
+}
+.author img {
+  width: 1.4rem;
+  height: 1.4rem;
+  object-fit: cover;
+  border: 1.5px solid var(--wb-ink);
+  border-radius: 50%;
+}
+.mine code {
+  padding: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  background: none;
+}
+.count {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.pull,
+.retro-in,
+.sync {
+  position: absolute;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+.pull { left: 48%; top: 41%; }
+.retro-in { left: 83%; top: 92%; }
+.sync { left: 49%; top: -2%; }
+.hint {
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--wb-ink-soft);
+  white-space: nowrap;
+}
+.pull .hint {
+  order: 1;
+  margin-top: 2.2rem;
+}
+</style>
