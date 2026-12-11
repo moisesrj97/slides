@@ -2594,3 +2594,444 @@ title: Make them mine
   margin-top: 2.2rem;
 }
 </style>
+
+---
+title: Ticket to PR, today
+---
+
+<StageTitle>Ticket to PR, today</StageTitle>
+
+<div class="refine-stage" :class="{ gone: $clicks >= 3 }">
+  <div v-click="2" class="refine">
+    <span class="lead">always refined first</span>
+    <span class="chip">/wayfinder</span><b>→</b>
+    <span class="chip">/grilling</span><b>→</b>
+    <span class="chip">/to-spec</span><b>→</b>
+    <span class="chip">/to-tickets</span><b>→</b>
+    <span class="ticket">ticket</span>
+  </div>
+</div>
+
+<div class="pipeline">
+  <div class="stations">
+    <div v-click="3" class="st">
+      <img src="/me.png" alt="" class="gate">
+      <span class="ph">brief</span>
+      <span class="agent">briefer</span>
+      <span class="what">reads the ticket and the code, asks me once</span>
+    </div>
+    <div v-click="4" class="hop">
+      <SketchArrow :width="28" />
+      <div class="st">
+        <span class="ph">implement</span>
+        <span class="agent">implementer</span>
+        <span class="what">tidy first, then TDD</span>
+      </div>
+    </div>
+    <div v-click="5" class="hop">
+      <SketchArrow :width="28" />
+      <div class="st">
+        <span class="ph">review</span>
+        <span class="agent">cleanup · security</span>
+        <span class="agent">pair-review, by another model if possible</span>
+        <span class="what">loops until no findings</span>
+      </div>
+    </div>
+    <div v-click="6" class="hop">
+      <SketchArrow :width="28" />
+      <div class="st">
+        <span class="ph">verify</span>
+        <span class="agent">verifier</span>
+        <span class="what">drives the real app, records evidence</span>
+      </div>
+    </div>
+    <div v-click="7" class="hop">
+      <SketchArrow :width="28" />
+      <div class="st green">
+        <span class="ph">PR + CI</span>
+        <span class="agent">merge risk · fix loop</span>
+        <span class="what">opens the PR, fixes red checks</span>
+        <span class="retro">+ retro & metrics</span>
+      </div>
+    </div>
+    <div v-click="8" class="hop">
+      <SketchArrow :width="28" />
+      <div class="st human">
+        <img src="/me.png" alt="" class="gate">
+        <span class="ph">merge</span>
+        <span class="what">reviewers & merge are mine</span>
+      </div>
+    </div>
+  </div>
+
+  <div v-click="10" class="shortcut">
+    <svg viewBox="0 0 520 44" fill="none" preserveAspectRatio="none">
+      <path d="M 6 4 Q 20 38 120 38 L 400 38 Q 500 38 514 6" stroke="var(--wb-ink-soft)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="7 7" />
+      <path d="M 504 12 L 514 4 L 517 17" stroke="var(--wb-ink-soft)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span>trivial change? a light flow: one agent, one review · ~18 min</span>
+  </div>
+
+  <div v-click="9" class="conductor">
+    <b>orchestrator</b>
+    <span>hands each phase to a role agent · reads their reports, not their work</span>
+  </div>
+
+  <div class="footer">
+    <p v-click="11" class="stats"><b>94</b> runs · <b>57 min</b> median · <b>~6 min</b> waiting on me</p>
+  </div>
+</div>
+
+<style>
+.pipeline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 3.4rem;
+}
+.refine-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s ease;
+}
+.refine-stage.gone {
+  opacity: 0;
+}
+.refine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  zoom: 1.3;
+}
+.refine .lead {
+  width: 100%;
+  margin-bottom: 0.3rem;
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 1.4rem;
+  color: var(--wb-ink-soft);
+}
+.refine .chip {
+  padding: 0.05rem 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--wb-violet);
+  border: 2px solid var(--wb-violet);
+  border-radius: var(--wb-sketch-radius);
+  background: var(--wb-violet-fill);
+}
+.refine b {
+  font-weight: 400;
+  color: var(--wb-ink-soft);
+}
+.refine .ticket {
+  padding: 0.05rem 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: 2px solid var(--wb-ink);
+  border-radius: 0.2rem;
+}
+.conductor {
+  margin-top: 0.6rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  padding: 0.4rem 1.2rem;
+  border: 2.5px solid var(--wb-violet);
+  border-radius: var(--wb-sketch-radius);
+  background: var(--wb-violet-fill);
+}
+.conductor b {
+  font-size: 1.15rem;
+  color: var(--wb-violet);
+}
+.conductor span {
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  color: var(--wb-ink-soft);
+}
+.stations {
+  display: flex;
+  align-items: stretch;
+  margin-top: 1.8rem;
+}
+.hop {
+  display: flex;
+  align-items: stretch;
+}
+.hop > svg {
+  align-self: center;
+}
+.st {
+  position: relative;
+  width: 7.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem 0.6rem 0.6rem;
+  border: 2.5px solid var(--wb-ink);
+  border-radius: var(--wb-sketch-radius);
+  background: var(--wb-paper);
+}
+.st.green {
+  border-color: var(--wb-green);
+  background: var(--wb-green-fill);
+}
+.st.human {
+  width: 6.4rem;
+  border-color: var(--wb-orange);
+  background: var(--wb-orange-fill);
+}
+.ph {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.agent {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  line-height: 1.3;
+}
+.what {
+  margin-top: 0.15rem;
+  font-family: 'Caveat', cursive;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--wb-ink-soft);
+}
+.retro {
+  margin-top: 0.2rem;
+  font-family: 'Caveat', cursive;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--wb-violet);
+}
+.gate {
+  position: absolute;
+  top: -1.9rem;
+  right: -0.6rem;
+  width: 2.4rem;
+}
+.shortcut {
+  position: relative;
+  width: 33rem;
+  margin: 0.3rem 0 0 -9rem;
+}
+.shortcut svg {
+  width: 100%;
+  height: 2.6rem;
+}
+.shortcut span {
+  display: block;
+  margin-top: -0.2rem;
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 1.35rem;
+  color: var(--wb-ink-soft);
+}
+.footer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  margin-top: 1rem;
+}
+.stats {
+  margin: 0;
+}
+.stats {
+  font-size: 1.05rem;
+}
+.stats b {
+  font-size: 1.3rem;
+}
+</style>
+
+---
+title: Several tickets at once
+---
+
+<StageTitle>Several tickets at once</StageTitle>
+
+<div class="batch">
+  <div v-click="2" class="intake">
+    <div class="tickets">
+      <span v-for="t in ['T1', 'T2', 'T3', 'T4']" :key="t" class="tk">{{ t }}</span>
+      <img v-click="3" src="/me.png" alt="" class="round">
+    </div>
+  </div>
+
+  <div v-click="4" class="flex items-center">
+    <SketchArrow :width="56" />
+  </div>
+
+  <div v-click="4" class="lanes" :class="{ checked: $clicks >= 6, ready: $clicks >= 7 }">
+    <div class="lane">
+      <span class="lane-tag">parallel</span>
+      <div class="pr">T1</div>
+    </div>
+    <div class="lane">
+      <span class="lane-tag">stacked</span>
+      <div v-click="5" class="pr">T3</div>
+      <div class="pr">T2</div>
+    </div>
+    <div class="lane">
+      <span class="lane-tag">parallel</span>
+      <div class="pr">T4</div>
+    </div>
+    <div class="main">main</div>
+    <span class="state draft">draft PRs</span>
+    <span class="state ok">all green → ready together</span>
+    <img v-click="7" src="/me.png" alt="" class="gate">
+  </div>
+</div>
+
+<p v-click="8" class="fine">at most 3 agents at a time<br><span v-click="9" class="why">one checkout with GitButler branches, because the monorepo is too heavy for worktrees</span></p>
+
+<style>
+.batch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 5.5rem;
+  zoom: 1.15;
+}
+.intake {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+.tickets {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 0.5rem;
+}
+.tk {
+  padding: 0.3rem 0.8rem;
+  font-weight: 700;
+  border: 2px solid var(--wb-ink);
+  border-radius: 0.2rem;
+  background: var(--wb-paper);
+}
+.tickets {
+  position: relative;
+}
+.round {
+  position: absolute;
+  left: -2.2rem;
+  bottom: -2.4rem;
+  width: 3.2rem;
+}
+.lanes {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 2.5rem;
+  padding: 0 1.5rem 2.2rem;
+}
+.lane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+.lane-tag {
+  margin-bottom: 0.2rem;
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--wb-ink-soft);
+}
+.pr {
+  position: relative;
+  width: 6.5rem;
+  padding: 0.5rem 0;
+  text-align: center;
+  font-weight: 700;
+  border: 2.5px dashed var(--wb-ink-soft);
+  border-radius: var(--wb-sketch-radius);
+  background: var(--wb-paper);
+  transition: border-color 0.4s ease, background 0.4s ease;
+}
+.pr::after {
+  content: '✓';
+  position: absolute;
+  right: -0.7rem;
+  top: -0.8rem;
+  font-size: 1.2rem;
+  color: var(--wb-green);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.checked .pr::after {
+  opacity: 1;
+}
+.ready .pr {
+  border-style: solid;
+  border-color: var(--wb-green);
+  background: var(--wb-green-fill);
+}
+.main {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.2rem;
+  padding-left: 0.2rem;
+  border-top: 3px solid var(--wb-ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+.state {
+  position: absolute;
+  right: 0;
+  bottom: -0.4rem;
+  font-family: 'Caveat', cursive;
+  font-size: 1.35rem;
+  white-space: nowrap;
+  transition: opacity 0.4s ease;
+}
+.state.draft {
+  color: var(--wb-ink-soft);
+}
+.state.ok {
+  color: var(--wb-green);
+  opacity: 0;
+}
+.checked .state.draft {
+  opacity: 0;
+}
+.checked .state.ok {
+  opacity: 1;
+}
+.gate {
+  position: absolute;
+  right: 2.5rem;
+  bottom: -3.6rem;
+  width: 3.2rem;
+}
+.fine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.5rem;
+  margin: 0;
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 2rem;
+  color: var(--wb-ink);
+  line-height: 1.1;
+}
+.why {
+  font-size: 1.45rem;
+  color: var(--wb-ink-soft);
+}
+</style>
