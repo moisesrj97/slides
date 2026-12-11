@@ -2108,3 +2108,215 @@ title: Can I trust it?
   font-size: 2rem;
 }
 </style>
+
+---
+title: Don't stand still
+---
+
+<StageTitle>Don't stand still</StageTitle>
+
+<div class="manual" :class="{ gone: $clicks >= 4 }">
+  <div v-click="2" class="manual-inner">
+    <span class="cmd">/retro</span>
+    <span class="by"><img src="/matt-pocock.jpg" alt="">Matt Pocock</span>
+    <p v-click="3" class="catch">…but I had to remember to run it</p>
+  </div>
+</div>
+
+<div class="loop" :class="{ gone: $clicks < 4 }">
+  <svg class="arcs" viewBox="0 0 736 368" fill="none">
+    <g v-click="5">
+      <path d="M 450 45 Q 600 60 615 140" stroke="var(--wb-ink)" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 606 128 L 615 141 L 624 127" stroke="var(--wb-ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g v-click="6">
+      <path d="M 615 230 Q 600 310 460 320" stroke="var(--wb-ink)" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 474 312 L 460 320 L 474 328" stroke="var(--wb-ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g v-click="7">
+      <path d="M 276 320 Q 130 310 120 230" stroke="var(--wb-ink)" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 111 243 L 120 230 L 128 244" stroke="var(--wb-ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g v-click="8">
+      <path d="M 120 140 Q 135 60 286 45" stroke="var(--wb-orange)" stroke-width="3" stroke-linecap="round" />
+      <path d="M 272 37 L 286 45 L 272 52" stroke="var(--wb-orange)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </svg>
+
+  <div class="node n-top">
+    <div class="wb-box session"><img src="/claude-logo.png" alt="">agent session</div>
+  </div>
+  <div v-click="5" class="node n-right">
+    <span class="cmd">/retro-with-docs</span>
+    <span class="when">at the end of every session<br>+ a daily sweep for the rest</span>
+  </div>
+  <div v-click="6" class="node n-bottom">
+    <svg class="pile" viewBox="0 0 64 52" fill="none">
+      <rect x="14" y="4" width="40" height="30" rx="2" stroke="var(--wb-ink)" stroke-width="2.5" fill="var(--wb-paper)" />
+      <rect x="9" y="10" width="40" height="30" rx="2" stroke="var(--wb-ink)" stroke-width="2.5" fill="var(--wb-paper)" />
+      <rect x="4" y="16" width="40" height="30" rx="2" stroke="var(--wb-ink)" stroke-width="2.5" fill="var(--wb-paper)" />
+      <path d="M 11 26 L 36 26 M 11 33 L 30 33" stroke="var(--wb-grid)" stroke-width="3" stroke-linecap="round" />
+    </svg>
+    <span class="when">findings pile up</span>
+  </div>
+  <div v-click="7" class="node n-left">
+    <span class="cmd">/retro-digest</span>
+    <span class="when">every Monday</span>
+  </div>
+  <div v-click="8" class="gate">
+    <img src="/me.png" alt="">
+    <span>I approve<br>the fixes</span>
+  </div>
+
+  <div v-click="9" class="stats">
+    <span><b>583</b> retros</span>
+    <span><b>289</b> findings fixed</span>
+    <em>in 5 weeks</em>
+  </div>
+</div>
+
+<style>
+.gone {
+  opacity: 0;
+  pointer-events: none;
+}
+.manual,
+.loop {
+  transition: opacity 0.5s ease;
+}
+.manual {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.manual-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+.cmd {
+  padding: 0.25rem 0.8rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--wb-violet);
+  white-space: nowrap;
+  border: 2.5px solid var(--wb-violet);
+  border-radius: var(--wb-sketch-radius);
+  background: var(--wb-violet-fill);
+}
+.manual .cmd {
+  font-size: 2rem;
+}
+.by {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--wb-ink-soft);
+}
+.by img {
+  width: 1.9rem;
+  height: 1.9rem;
+  object-fit: cover;
+  border: 2px solid var(--wb-ink);
+  border-radius: 50%;
+}
+.catch {
+  margin: 1rem 0 0;
+  font-family: 'Caveat', cursive;
+  font-size: 2.2rem;
+  color: var(--wb-orange);
+  rotate: -3deg;
+}
+.loop {
+  position: relative;
+  width: 46rem;
+  height: 23rem;
+  margin: 1.5rem auto 0;
+}
+.arcs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.node {
+  position: absolute;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+.n-top { left: 50%; top: 13.6%; }
+.n-right { left: 84.2%; top: 50%; }
+.n-bottom { left: 50%; top: 86.4%; }
+.n-left { left: 15.8%; top: 50%; }
+.node .cmd {
+  font-size: 1rem;
+}
+.when {
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  line-height: 1.05;
+  text-align: center;
+  color: var(--wb-ink-soft);
+  white-space: nowrap;
+}
+.session {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+.session img {
+  width: 1.8rem;
+}
+.pile {
+  width: 3.6rem;
+}
+.gate {
+  position: absolute;
+  left: -3%;
+  top: 14%;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  rotate: -4deg;
+}
+.gate img {
+  width: 2.6rem;
+}
+.gate span {
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--wb-orange);
+  white-space: nowrap;
+}
+.stats {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+  font-size: 1.3rem;
+}
+.stats b {
+  font-size: 2rem;
+}
+.stats em {
+  font-family: 'Caveat', cursive;
+  font-style: normal;
+  font-size: 1.4rem;
+  color: var(--wb-ink-soft);
+}
+</style>
