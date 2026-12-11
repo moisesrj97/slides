@@ -2127,34 +2127,118 @@ title: Can I trust it?
 </style>
 
 ---
+title: Evidence in the PR
+---
+
+# Evidence in the PR
+
+<div class="shots">
+  <figure v-click="1" class="shot left">
+    <img src="/evidence-screenshot.png" alt="QA section of a PR with a screenshot of the feature running locally">
+    <figcaption>screenshots of each scenario</figcaption>
+  </figure>
+  <figure v-click="2" class="shot right">
+    <img src="/evidence-video.png" alt="PR description with a recorded video of a QA scenario">
+    <figcaption>videos of each flow</figcaption>
+  </figure>
+</div>
+
+<p v-click="3" class="wb-note coda">uploaded to the PR, so reviewers see it working</p>
+
+<style>
+.shots {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2.5rem;
+  margin-top: 1.5rem;
+}
+.shot {
+  width: 24rem;
+  margin: 0;
+  padding: 0.6rem 0.6rem 0;
+  border: 2.5px solid var(--wb-ink);
+  border-radius: var(--wb-sketch-radius);
+  background: var(--wb-paper);
+}
+.shot.left {
+  rotate: -2deg;
+}
+.shot.right {
+  margin-top: 1.5rem;
+  rotate: 2deg;
+}
+.shot img {
+  width: 100%;
+  max-height: 19rem;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 0.2rem;
+}
+.shot figcaption {
+  padding: 0.2rem 0 0.3rem;
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  color: var(--wb-green);
+}
+.coda {
+  position: absolute;
+  right: 2.5rem;
+  bottom: 1.2rem;
+  margin: 0;
+  font-size: 1.8rem;
+}
+</style>
+
+---
 title: Don't stand still
 ---
 
 <StageTitle>Don't stand still</StageTitle>
 
-<div class="manual" :class="{ gone: $clicks >= 4 }">
-  <div v-click="2" class="manual-inner">
+<div class="why" :class="{ gone: $clicks >= 4 }">
+  <div v-click="2" class="run">
+    <div class="seg on">
+      <span class="who"><img src="/me.png" alt="">hands-on</span>
+      <span class="what">refine it together</span>
+    </div>
+    <div class="seg off">
+      <span class="who"><img src="/claude-logo.png" alt="">hands-off</span>
+      <span class="what">the agent works alone</span>
+      <div class="stuck" :class="{ shown: $clicks >= 3 }"><span>stuck on one friction</span></div>
+      <span class="tick" style="left: 0">0h</span>
+      <span class="tick" style="left: 33.3%">1h</span>
+      <span class="tick" style="left: 66.6%">2h</span>
+      <span class="tick" style="left: 100%">3h</span>
+    </div>
+  </div>
+  <p v-click="3" class="again">2 of 3 hours waiting… on a friction it would likely hit again</p>
+</div>
+
+<div class="manual" :class="{ gone: $clicks >= 6 }">
+  <div v-click="4" class="manual-inner">
     <span class="cmd">/retro</span>
     <span class="by"><img src="/matt-pocock.jpg" alt="">Matt Pocock</span>
-    <p v-click="3" class="catch">…but I had to remember to run it</p>
+    <p v-click="5" class="catch">…but I had to remember to run it</p>
   </div>
 </div>
 
-<div class="loop" :class="{ gone: $clicks < 4 }">
+<div class="loop" :class="{ gone: $clicks < 6 }">
   <svg class="arcs" viewBox="0 0 736 368" fill="none">
-    <g v-click="5">
+    <g v-click="7">
       <path d="M 450 45 Q 600 60 615 140" stroke="var(--wb-ink)" stroke-width="2.5" stroke-linecap="round" />
       <path d="M 606 128 L 615 141 L 624 127" stroke="var(--wb-ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
     </g>
-    <g v-click="6">
+    <g v-click="8">
       <path d="M 615 230 Q 600 310 460 320" stroke="var(--wb-ink)" stroke-width="2.5" stroke-linecap="round" />
       <path d="M 474 312 L 460 320 L 474 328" stroke="var(--wb-ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
     </g>
-    <g v-click="7">
+    <g v-click="9">
       <path d="M 276 320 Q 130 310 120 230" stroke="var(--wb-ink)" stroke-width="2.5" stroke-linecap="round" />
       <path d="M 111 243 L 120 230 L 128 244" stroke="var(--wb-ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
     </g>
-    <g v-click="8">
+    <g v-click="10">
       <path d="M 120 140 Q 135 60 286 45" stroke="var(--wb-orange)" stroke-width="3" stroke-linecap="round" />
       <path d="M 272 37 L 286 45 L 272 52" stroke="var(--wb-orange)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
     </g>
@@ -2163,11 +2247,11 @@ title: Don't stand still
   <div class="node n-top">
     <div class="wb-box session"><img src="/claude-logo.png" alt="">agent session</div>
   </div>
-  <div v-click="5" class="node n-right">
+  <div v-click="7" class="node n-right">
     <span class="cmd">/retro-with-docs</span>
     <span class="when">at the end of every session<br>+ a daily sweep for the rest</span>
   </div>
-  <div v-click="6" class="node n-bottom">
+  <div v-click="8" class="node n-bottom">
     <svg class="pile" viewBox="0 0 64 52" fill="none">
       <rect x="14" y="4" width="40" height="30" rx="2" stroke="var(--wb-ink)" stroke-width="2.5" fill="var(--wb-paper)" />
       <rect x="9" y="10" width="40" height="30" rx="2" stroke="var(--wb-ink)" stroke-width="2.5" fill="var(--wb-paper)" />
@@ -2176,25 +2260,123 @@ title: Don't stand still
     </svg>
     <span class="when">findings pile up</span>
   </div>
-  <div v-click="7" class="node n-left">
+  <div v-click="9" class="node n-left">
     <span class="cmd">/retro-digest</span>
     <span class="when">every Monday</span>
   </div>
-  <div v-click="8" class="gate">
+  <div v-click="10" class="gate">
     <img src="/me.png" alt="">
     <span>I approve<br>the fixes</span>
   </div>
 
-  <div v-click="9" class="stats">
+  <div v-click="11" class="stats">
     <span><b>583</b> retros</span>
     <span><b>289</b> findings fixed</span>
     <em>in 5 weeks</em>
   </div>
 </div>
 
-<p v-click="10" class="credit-note">my own idea at first, later backed by Kent&nbsp;C.&nbsp;Dodds' “frictions” in the mega.dev course</p>
+<p v-click="12" class="credit-note">my own idea at first, later backed by Kent&nbsp;C.&nbsp;Dodds' “frictions” in the mega.dev course</p>
 
 <style>
+.why {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3.2rem;
+  transition: opacity 0.5s ease;
+}
+.run {
+  display: flex;
+  align-items: stretch;
+}
+.seg {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  height: 5rem;
+  padding: 0 1rem;
+  border: 2.5px solid var(--wb-ink);
+}
+.seg.on {
+  width: 11.5rem;
+  border-radius: 0.6rem 0 0 0.6rem;
+  background: var(--wb-paper);
+}
+.seg.off {
+  width: 33rem;
+  margin-left: -2.5px;
+  border-color: var(--wb-violet);
+  border-radius: 0 0.6rem 0.6rem 0;
+  background: var(--wb-violet-fill);
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.who img {
+  flex: none;
+  width: 1.8rem;
+}
+.seg .what {
+  white-space: nowrap;
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--wb-ink-soft);
+}
+.stuck {
+  position: absolute;
+  left: 33.3%;
+  top: -2.5px;
+  bottom: -2.5px;
+  width: 66.7%;
+  border: 3px solid var(--wb-red);
+  border-radius: 0.3rem;
+  background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--wb-red) 25%, transparent) 0 0.2rem, transparent 0.2rem 0.8rem), var(--wb-red-fill);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s ease, opacity 0.2s;
+}
+.stuck.shown {
+  opacity: 1;
+  transform: scaleX(1);
+}
+.stuck span {
+  position: absolute;
+  left: 50%;
+  top: -2.2rem;
+  translate: -50% 0;
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  color: var(--wb-red);
+  white-space: nowrap;
+}
+.tick {
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  translate: -50% 0;
+  font-family: 'Caveat', cursive;
+  font-size: 1.1rem;
+  color: var(--wb-ink-soft);
+}
+.again {
+  margin: 0;
+  font-family: 'Caveat', cursive;
+  font-size: 2rem;
+  color: var(--wb-red);
+  rotate: -2deg;
+}
 .gone {
   opacity: 0;
   pointer-events: none;
@@ -2634,26 +2816,72 @@ title: Ticket to PR, today
 
 <StageTitle>Ticket to PR, today</StageTitle>
 
-<div class="refine-stage" :class="{ gone: $clicks >= 3 }">
+<script setup lang="ts">
+const wayfinderTickets = [
+  { id: 1, type: 'research', human: false, wave: 1, x: 200, y: 70 },
+  { id: 2, type: 'grilling', human: true, wave: 1, x: 200, y: 200 },
+  { id: 3, type: 'prototype', human: true, wave: 2, x: 400, y: 78 },
+  { id: 4, type: 'task', human: false, wave: 2, x: 400, y: 195 },
+  { id: 5, type: 'grilling', human: true, wave: 3, x: 590, y: 136 },
+]
+</script>
+
+
+<div class="refine-stage" :class="{ gone: $clicks >= 8, mapped: $clicks >= 3 && $clicks < 7 }">
   <div v-click="2" class="refine">
     <span class="lead">always refined first</span>
-    <span class="chip">/wayfinder</span><b>→</b>
-    <span class="chip">/grilling</span><b>→</b>
+    <span class="sources">
+      <span class="chip wf">/wayfinder</span>
+      <span class="chip">/grilling</span>
+    </span>
+    <svg class="merge" viewBox="0 0 40 64" fill="none">
+      <path d="M 3 15 C 18 15 20 32 34 32 M 3 49 C 18 49 20 32 34 32" stroke="var(--wb-ink-soft)" stroke-width="2" stroke-linecap="round" />
+      <path d="M 28 27 L 35 32 L 28 37" stroke="var(--wb-ink-soft)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
     <span class="chip">/to-spec</span><b>→</b>
     <span class="chip">/to-tickets</span><b>→</b>
     <span class="ticket">ticket</span>
+  </div>
+
+  <div class="map" :class="[`at-${Math.min(Math.max($clicks, 3), 7)}`, { shown: $clicks >= 3 }]">
+    <span class="map-label">the map: one issue on the tracker</span>
+    <svg class="route" viewBox="0 0 800 272" fill="none">
+      <path pathLength="1" d="M 62 136 C 120 120 150 80 200 70 C 280 60 330 190 400 195 C 480 200 520 140 590 136 C 650 132 690 136 730 136" stroke="var(--wb-green)" stroke-width="4" stroke-linecap="round" />
+    </svg>
+    <div class="fog"><i /><i /><i /></div>
+    <span class="fog-label">fog of war</span>
+    <div class="spot start"><img src="/me.png" alt=""><span>loose idea</span></div>
+    <div class="spot flag">
+      <svg viewBox="0 0 40 48" fill="none">
+        <path d="M 8 46 L 8 4" stroke="var(--wb-ink)" stroke-width="3.5" stroke-linecap="round" />
+        <path d="M 9 5 L 34 11 L 9 20 Z" stroke="var(--wb-green)" stroke-width="3" stroke-linejoin="round" fill="var(--wb-green-fill)" />
+      </svg>
+      <span>destination</span>
+    </div>
+    <div v-for="t in wayfinderTickets" :key="t.id" class="dt" :class="`wave-${t.wave}`" :style="{ left: `${t.x}px`, top: `${t.y}px` }">
+      <img :src="t.human ? '/me.png' : '/claude-logo.png'" alt="">
+      <span>{{ t.type }}</span>
+      <svg class="done" viewBox="0 0 40 32" fill="none"><path d="M 4 17 L 14 27 L 36 4" stroke="var(--wb-green)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </div>
+  </div>
+
+  <div class="map-notes" :class="{ shown: $clicks >= 3 }">
+    <span :class="{ on: $clicks === 3 }">an idea too big for one session, a destination, fog in between</span>
+    <span :class="{ on: $clicks === 4 }">the frontier: decisions I can already state, not tasks</span>
+    <span :class="{ on: $clicks === 5 || $clicks === 6 }">one ticket per session · each answer clears fog and uncovers the next</span>
+    <span :class="{ on: $clicks >= 7 }">the way is clear: on to /to-spec</span>
   </div>
 </div>
 
 <div class="pipeline">
   <div class="stations">
-    <div v-click="3" class="st">
+    <div v-click="8" class="st">
       <img src="/me.png" alt="" class="gate">
       <span class="ph">brief</span>
       <span class="agent">briefer</span>
       <span class="what">reads the ticket and the code, asks me once</span>
     </div>
-    <div v-click="4" class="hop">
+    <div v-click="9" class="hop">
       <SketchArrow :width="28" />
       <div class="st">
         <span class="ph">implement</span>
@@ -2661,7 +2889,7 @@ title: Ticket to PR, today
         <span class="what">tidy first, then TDD</span>
       </div>
     </div>
-    <div v-click="5" class="hop">
+    <div v-click="10" class="hop">
       <SketchArrow :width="28" />
       <div class="st">
         <span class="ph">review</span>
@@ -2670,7 +2898,7 @@ title: Ticket to PR, today
         <span class="what">loops until no findings</span>
       </div>
     </div>
-    <div v-click="6" class="hop">
+    <div v-click="11" class="hop">
       <SketchArrow :width="28" />
       <div class="st">
         <span class="ph">verify</span>
@@ -2678,7 +2906,7 @@ title: Ticket to PR, today
         <span class="what">drives the real app, records evidence</span>
       </div>
     </div>
-    <div v-click="7" class="hop">
+    <div v-click="12" class="hop">
       <SketchArrow :width="28" />
       <div class="st green">
         <span class="ph">PR + CI</span>
@@ -2687,7 +2915,7 @@ title: Ticket to PR, today
         <span class="retro">+ retro & metrics</span>
       </div>
     </div>
-    <div v-click="8" class="hop">
+    <div v-click="13" class="hop">
       <SketchArrow :width="28" />
       <div class="st human">
         <img src="/me.png" alt="" class="gate">
@@ -2697,7 +2925,7 @@ title: Ticket to PR, today
     </div>
   </div>
 
-  <div v-click="10" class="shortcut">
+  <div v-click="15" class="shortcut">
     <svg viewBox="0 0 520 44" fill="none" preserveAspectRatio="none">
       <path d="M 6 4 Q 20 38 120 38 L 400 38 Q 500 38 514 6" stroke="var(--wb-ink-soft)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="7 7" />
       <path d="M 504 12 L 514 4 L 517 17" stroke="var(--wb-ink-soft)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -2705,13 +2933,13 @@ title: Ticket to PR, today
     <span>trivial change? a light flow: one agent, one review · ~18 min</span>
   </div>
 
-  <div v-click="9" class="conductor">
+  <div v-click="14" class="conductor">
     <b>orchestrator</b>
     <span>hands each phase to a role agent · reads their reports, not their work</span>
   </div>
 
   <div class="footer">
-    <p v-click="11" class="stats"><b>94</b> runs · <b>57 min</b> median · <b>~6 min</b> waiting on me</p>
+    <p v-click="16" class="stats"><b>94</b> runs · <b>57 min</b> median · <b>~6 min</b> waiting on me</p>
   </div>
 </div>
 
@@ -2732,6 +2960,208 @@ title: Ticket to PR, today
 }
 .refine-stage.gone {
   opacity: 0;
+}
+.refine-stage > .refine {
+  transition: transform 0.7s ease;
+}
+.refine-stage.mapped > .refine,
+.refine-stage:has(.map.at-7) > .refine {
+  transform: translateY(-7.4rem);
+}
+.refine .lead {
+  transition: opacity 0.4s ease;
+}
+.refine-stage.mapped .lead,
+.refine-stage:has(.map.at-7) .lead {
+  opacity: 0;
+}
+.refine .sources {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  text-align: center;
+}
+.refine .merge {
+  width: 2.5rem;
+  height: 3.2rem;
+  margin-right: 0.2rem;
+}
+.refine .chip,
+.refine b,
+.refine .merge,
+.refine .ticket {
+  transition: opacity 0.5s ease;
+}
+.mapped .refine .chip:not(.wf),
+.mapped .refine b,
+.mapped .refine .merge,
+.mapped .refine .ticket {
+  opacity: 0.25;
+}
+.map {
+  position: absolute;
+  left: 50%;
+  top: 13.4rem;
+  width: 800px;
+  height: 272px;
+  translate: -50% 0;
+  border: 2.5px dashed var(--wb-ink-soft);
+  border-radius: var(--wb-sketch-radius);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.map.shown {
+  opacity: 1;
+}
+.map-label {
+  position: absolute;
+  top: -1rem;
+  left: 1.2rem;
+  padding: 0 0.4rem;
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  color: var(--wb-ink-soft);
+  background: var(--wb-paper);
+}
+.route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.route path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: stroke-dashoffset 1.4s ease 0.4s, opacity 0.1s 0.4s;
+}
+.at-7 .route path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+.fog {
+  --fog-left: 90px;
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: var(--fog-left);
+  right: 90px;
+  transition: left 1s ease, opacity 0.8s ease;
+}
+.at-4 .fog { --fog-left: 285px; }
+.at-5 .fog { --fog-left: 485px; }
+.at-6 .fog { --fog-left: 665px; }
+.at-7 .fog { opacity: 0; }
+.fog i {
+  position: absolute;
+  border-radius: 50%;
+  background: #d9d7d0;
+  filter: blur(14px);
+}
+.fog i:nth-child(1) { inset: 0 20% 8% 0; }
+.fog i:nth-child(2) { inset: 18% 0 0 25%; }
+.fog i:nth-child(3) { inset: 10% 8% 12% 8%; background: #cfcdc5; }
+.fog-label {
+  position: absolute;
+  left: calc(var(--fog-left, 90px) + (710px - var(--fog-left, 90px)) / 2);
+  top: 50%;
+  translate: -50% -50%;
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  color: var(--wb-ink-soft);
+  white-space: nowrap;
+  transition: left 1s ease, opacity 0.5s ease;
+}
+.at-4 .fog-label { --fog-left: 285px; }
+.at-5 .fog-label { --fog-left: 485px; }
+.at-6 .fog-label,
+.at-7 .fog-label { opacity: 0; }
+.spot {
+  position: absolute;
+  top: 136px;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+.spot.start { left: 40px; }
+.spot.flag { left: 750px; color: var(--wb-green); }
+.spot img { width: 2.4rem; }
+.spot svg { width: 2.2rem; }
+.dt {
+  position: absolute;
+  z-index: 1;
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.6rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--wb-violet);
+  border: 2px solid var(--wb-violet);
+  border-radius: var(--wb-sketch-radius);
+  background: var(--wb-violet-fill);
+  opacity: 0;
+  scale: 0.8;
+  transition: opacity 0.5s ease 0.5s, scale 0.5s ease 0.5s, border-color 0.4s, background 0.4s, color 0.4s;
+}
+.dt img {
+  width: 1.3rem;
+}
+.dt .done {
+  position: absolute;
+  right: -0.9rem;
+  top: -0.9rem;
+  width: 1.6rem;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.at-4 .wave-1,
+.at-5 .wave-1, .at-5 .wave-2,
+.at-6 .dt,
+.at-7 .dt {
+  opacity: 1;
+  scale: 1;
+}
+.at-5 .wave-1, .at-6 .wave-1, .at-6 .wave-2, .at-7 .dt {
+  color: var(--wb-ink-soft);
+  border-color: var(--wb-green);
+  background: var(--wb-green-fill);
+}
+.at-5 .wave-1 .done, .at-6 .wave-1 .done, .at-6 .wave-2 .done, .at-7 .dt .done {
+  opacity: 1;
+}
+.map-notes {
+  position: absolute;
+  left: 50%;
+  top: 31.7rem;
+  translate: -50% 0;
+  display: grid;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.map-notes.shown {
+  opacity: 1;
+}
+.map-notes span {
+  grid-area: 1 / 1;
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  color: var(--wb-ink-soft);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.map-notes span.on {
+  opacity: 1;
 }
 .refine {
   display: flex;
@@ -3072,10 +3502,10 @@ title: Several tickets at once
 </style>
 
 ---
-title: Three pillars
+title: Four pillars
 ---
 
-<StageTitle>Three pillars</StageTitle>
+<StageTitle>Four pillars</StageTitle>
 
 <div class="temple">
   <div v-click="2" class="roof">
@@ -3087,6 +3517,14 @@ title: Three pillars
   <div class="columns">
     <div v-click="3" class="pillar">
       <svg viewBox="0 0 48 48" fill="none">
+        <path d="M 5 11 L 17 6 L 31 11 L 43 6 L 43 37 L 31 42 L 17 37 L 5 42 Z" stroke="var(--wb-blue)" stroke-width="3.5" stroke-linejoin="round" />
+        <path d="M 17 6 L 17 37 M 31 11 L 31 42" stroke="var(--wb-blue)" stroke-width="2.5" />
+        <path d="M 9 33 Q 15 22 22 25 Q 30 28 37 14" stroke="var(--wb-blue)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 4" />
+      </svg>
+      <span>refine before building</span>
+    </div>
+    <div v-click="4" class="pillar">
+      <svg viewBox="0 0 48 48" fill="none">
         <path d="M 38 18 A 15 15 0 0 0 10 20" stroke="var(--wb-red)" stroke-width="3.5" stroke-linecap="round" />
         <path d="M 30 17 L 39 19 L 41 10" stroke="var(--wb-red)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
         <path d="M 10 30 A 15 15 0 0 0 38 28" stroke="var(--wb-red)" stroke-width="3.5" stroke-linecap="round" />
@@ -3094,7 +3532,7 @@ title: Three pillars
       </svg>
       <span>review loop</span>
     </div>
-    <div v-click="4" class="pillar">
+    <div v-click="5" class="pillar">
       <svg viewBox="0 0 48 48" fill="none">
         <rect x="4" y="8" width="40" height="32" rx="3" stroke="var(--wb-green)" stroke-width="3.5" />
         <path d="M 4 16 L 44 16" stroke="var(--wb-green)" stroke-width="3" />
@@ -3102,7 +3540,7 @@ title: Three pillars
       </svg>
       <span>real app e2e verification</span>
     </div>
-    <div v-click="5" class="pillar">
+    <div v-click="6" class="pillar">
       <svg viewBox="0 0 48 48" fill="none">
         <path d="M 24 6 C 13 6 8 14 9 22 C 10 28 15 31 16 37 L 32 37 C 33 31 38 28 39 22 C 40 14 35 6 24 6 Z" stroke="var(--wb-violet)" stroke-width="3.5" stroke-linejoin="round" />
         <path d="M 18 43 L 30 43" stroke="var(--wb-violet)" stroke-width="3.5" stroke-linecap="round" />
@@ -3122,7 +3560,7 @@ title: Three pillars
 }
 .roof {
   position: relative;
-  width: 38rem;
+  width: 44rem;
   height: 5rem;
 }
 .roof svg {
@@ -3141,11 +3579,11 @@ title: Three pillars
 }
 .columns {
   display: flex;
-  gap: 2.5rem;
+  gap: 1.6rem;
   margin-top: 0.4rem;
 }
 .pillar {
-  width: 9.5rem;
+  width: 9.2rem;
   height: 13rem;
   display: flex;
   flex-direction: column;
@@ -3171,7 +3609,7 @@ title: Three pillars
   background: var(--wb-paper);
 }
 .base {
-  width: 40rem;
+  width: 46rem;
   height: 1rem;
   margin-top: 0.4rem;
   border: 2.5px solid var(--wb-ink);
@@ -3183,7 +3621,7 @@ title: Three pillars
 title: Where are you?
 ---
 
-<StageTitle>Where are you?</StageTitle>
+<StageTitle class="title-fade" :class="{ dim: $clicks >= 6 }">Where are you?</StageTitle>
 
 <div class="journey" :class="{ dim: $clicks >= 6 }">
   <div v-click="2" class="stairs">
@@ -3221,8 +3659,12 @@ title: Where are you?
   margin: 1.5rem auto 0;
   transition: opacity 0.5s ease;
 }
-.journey.dim {
+.journey.dim,
+.title-fade.dim {
   opacity: 0.08;
+}
+.title-fade {
+  transition: opacity 0.5s ease;
 }
 .stairs {
   position: absolute;
