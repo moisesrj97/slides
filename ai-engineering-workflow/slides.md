@@ -439,6 +439,7 @@ title: Matt Pocock
 <div v-click="3" class="skill minor" style="left: 88%; top: 52%; --r: -3deg; transition-delay: 0.48s">/wayfinder</div>
 <div v-click="3" class="skill minor" style="left: 22%; top: 92%; --r: 2deg; transition-delay: 0.60s">/improve-codebase-architecture</div>
 <div v-click="3" class="skill minor" style="left: 80%; top: 92%; --r: -4deg; transition-delay: 0.72s">/handoff</div>
+<div v-click="3" class="skill slot" style="left: 50%; top: 9%; --r: -3deg; transition-delay: 0.84s">/retro</div>
 <div v-click="4" class="skill" style="left: 50%; top: 9%; --r: -3deg">/retro<span v-click="5" class="later">more on this later</span></div>
 
 <style>
@@ -489,6 +490,11 @@ title: Matt Pocock
   border: 2.5px solid var(--wb-violet);
   border-radius: var(--wb-sketch-radius);
   background: var(--wb-violet-fill);
+}
+.skill.slot {
+  color: transparent;
+  border: 2.5px dotted var(--wb-ink-soft);
+  background: none;
 }
 .skill.minor {
   padding: 0.25rem 0.7rem;
@@ -1696,7 +1702,8 @@ title: Can I trust it?
 <StageTitle>Can I trust it?</StageTitle>
 
 <div class="intro" :class="{ gone: $clicks >= 4 }">
-  <div v-click="2" class="card" :class="{ solo: $clicks < 3 }">
+  <div v-click="2">
+  <div class="card" :class="{ solo: $clicks < 3 }">
     <div class="browser">
       <div class="bar"><i /><i /><i /><span>localhost:3000</span></div>
       <div class="checks">
@@ -1707,6 +1714,7 @@ title: Can I trust it?
       </div>
     </div>
     <p class="caption">I tested every feature by hand</p>
+  </div>
   </div>
   <div v-click="3" class="banter">
     <div class="claude-spot">
@@ -2879,7 +2887,8 @@ title: Several tickets at once
     <SketchArrow :width="56" />
   </div>
 
-  <div v-click="4" class="lanes" :class="{ checked: $clicks >= 6, ready: $clicks >= 7 }">
+  <div v-click="4">
+  <div class="lanes" :class="{ checked: $clicks >= 6, ready: $clicks >= 7 }">
     <div class="lane">
       <span class="lane-tag">parallel</span>
       <div class="pr">T1</div>
@@ -2897,6 +2906,7 @@ title: Several tickets at once
     <span class="state draft">draft PRs</span>
     <span class="state ok">all green → ready together</span>
     <img v-click="7" src="/me.png" alt="" class="gate">
+  </div>
   </div>
 </div>
 
@@ -3161,8 +3171,9 @@ title: Where are you?
 
 <div class="journey" :class="{ dim: $clicks >= 6 }">
   <div v-click="2" class="stairs">
-    <svg viewBox="0 0 768 240" fill="none">
+    <svg viewBox="0 0 864 240" fill="none">
       <path d="M 0 220 H 96 V 194 H 192 V 168 H 288 V 142 H 384 V 116 H 480 V 90 H 576 V 64 H 672 V 38 H 768" stroke="var(--wb-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 768 38 V 12 H 864" stroke="var(--wb-ink-soft)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7" />
     </svg>
     <span class="step" style="left: 48px; top: 220px">make no mistakes</span>
     <span class="step" style="left: 144px; top: 194px">plan mode</span>
@@ -3172,6 +3183,7 @@ title: Where are you?
     <span class="step" style="left: 528px; top: 90px">retros on autopilot</span>
     <span class="step" style="left: 624px; top: 64px">skills of my own</span>
     <span class="step" style="left: 720px; top: 38px">the pipeline</span>
+    <span class="step future" style="left: 816px; top: 12px">“the factory”</span>
     <img src="/me.png" alt="" class="me-top">
     <span class="for-now">me, for now</span>
   </div>
@@ -3188,7 +3200,7 @@ title: Where are you?
 <style>
 .journey {
   position: relative;
-  width: 48rem;
+  width: 54rem;
   height: 22rem;
   margin: 1.5rem auto 0;
   transition: opacity 0.5s ease;
@@ -3200,7 +3212,7 @@ title: Where are you?
   position: absolute;
   left: 0;
   top: 5rem;
-  width: 768px;
+  width: 864px;
   height: 240px;
 }
 .stairs svg {
@@ -3216,6 +3228,9 @@ title: Where are you?
   font-family: 'Caveat', cursive;
   font-size: 1.2rem;
   line-height: 1;
+}
+.step.future {
+  color: var(--wb-ink-soft);
 }
 .me-top {
   position: absolute;
