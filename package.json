@@ -7,6 +7,14 @@
     "dev": "node scripts/deck.mjs dev",
     "build": "node scripts/deck.mjs build",
     "export": "node scripts/deck.mjs export",
-    "test": "node --test \"scripts/*.test.mjs\""
+    "test": "node --test \"scripts/*.test.mjs\" \"worker/*.test.js\"",
+    "site:build": "node scripts/site.mjs",
+    "site:preview": "wrangler dev",
+    "site:deploy": "node scripts/site.mjs && wrangler deploy"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.66.0",
+    "wrangler": "^4.173.1",
+    "yaml": "^2.9.1"
   }
 }
