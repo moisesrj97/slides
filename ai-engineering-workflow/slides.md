@@ -2192,6 +2192,8 @@ title: Don't stand still
   </div>
 </div>
 
+<p v-click="10" class="credit-note">my own idea at first, later backed by Kent&nbsp;C.&nbsp;Dodds' “frictions” in the mega.dev course</p>
+
 <style>
 .gone {
   opacity: 0;
@@ -2329,6 +2331,20 @@ title: Don't stand still
 }
 .stats b {
   font-size: 2rem;
+}
+.credit-note {
+  position: absolute;
+  right: 2.5rem;
+  bottom: 1.4rem;
+  max-width: 27rem;
+  margin: 0;
+  text-align: right;
+  text-wrap: balance;
+  font-family: 'Caveat', cursive;
+  font-size: 1.4rem;
+  line-height: 1.1;
+  color: var(--wb-ink-soft);
+  rotate: -2deg;
 }
 .stats em {
   font-family: 'Caveat', cursive;
