@@ -2192,6 +2192,125 @@ title: Evidence in the PR
 </style>
 
 ---
+title: Merge risk
+---
+
+# Merge risk
+
+what users suffer if it fails
+
+<div class="risk">
+  <div class="lights">
+    <div class="housing">
+      <i class="lamp green" :class="{ lit: $clicks >= 1 }" />
+      <i class="lamp yellow" :class="{ lit: $clicks >= 2 }" />
+      <i class="lamp red" :class="{ lit: $clicks >= 3 }" />
+    </div>
+    <div class="labels">
+      <p v-click="1">nobody notices, or it's behind a flag</p>
+      <p v-click="2">a secondary flow breaks, <span class="revert">a revert fixes it</span></p>
+      <p v-click="3">a main flow breaks, or <span class="revert">a revert isn't enough</span></p>
+    </div>
+  </div>
+  <div v-click="4" class="pr-card">
+    <span class="pr-head">## How to revert</span>
+    <span class="pr-line">Revert this PR.</span>
+    <span class="pr-alt">or the steps: migrations, data, flags, consumers</span>
+    <span class="pr-head">## Merge risk</span>
+    <span class="pr-line"><i class="dot" /> Medium</span>
+    <span class="pr-alt">each reason cites the code it rests on</span>
+  </div>
+</div>
+
+<style>
+.risk {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4rem;
+  margin-top: 3rem;
+}
+.lights {
+  display: flex;
+  gap: 1.5rem;
+}
+.housing {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem 0.9rem;
+  border: 3px solid var(--wb-ink);
+  border-radius: 2.5rem 2.2rem 2.6rem 2.3rem;
+  background: var(--wb-paper);
+}
+.lamp {
+  width: 3.6rem;
+  height: 3.6rem;
+  border: 3px solid var(--wb-ink-soft);
+  border-radius: 50%;
+  background: var(--wb-grid);
+  transition: background 0.3s, border-color 0.3s;
+}
+.lamp.green.lit { border-color: var(--wb-green); background: var(--wb-green-fill); }
+.lamp.yellow.lit { border-color: var(--wb-orange); background: var(--wb-orange-fill); }
+.lamp.red.lit { border-color: var(--wb-red); background: var(--wb-red-fill); }
+.labels {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 23rem;
+}
+.labels p {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+.revert {
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  color: var(--wb-ink-soft);
+}
+.pr-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: 20rem;
+  padding: 0.9rem 1.2rem 1rem;
+  border: 2.5px solid var(--wb-ink);
+  border-radius: var(--wb-sketch-radius);
+  background: var(--wb-code);
+  rotate: 1.5deg;
+}
+.pr-head {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.pr-head:not(:first-child) {
+  margin-top: 0.7rem;
+}
+.pr-line {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.05rem;
+}
+.pr-alt {
+  font-family: 'Caveat', cursive;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--wb-ink-soft);
+}
+.dot {
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid var(--wb-orange);
+  border-radius: 50%;
+  background: var(--wb-orange-fill);
+}
+</style>
+
+---
 title: Don't stand still
 ---
 
