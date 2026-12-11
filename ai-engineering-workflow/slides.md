@@ -14,10 +14,19 @@ class: text-center
 
 <p class="subtitle">A learning story</p>
 
+<img src="/me.png" alt="" class="cover-me">
+
 <style>
 .subtitle {
   font-size: 1.6rem;
   transform: translate(10rem, 0.25rem) rotate(-10deg);
+}
+.cover-me {
+  position: absolute;
+  left: 2.5rem;
+  bottom: 1.75rem;
+  width: 5.5rem;
+  rotate: -4deg;
 }
 </style>
 
@@ -3037,6 +3046,114 @@ title: Several tickets at once
 </style>
 
 ---
+title: Three pillars
+---
+
+<StageTitle>Three pillars</StageTitle>
+
+<div class="temple">
+  <div v-click="2" class="roof">
+    <svg viewBox="0 0 600 80" fill="none" preserveAspectRatio="none">
+      <path d="M 8 76 L 300 6 L 592 74 Z" stroke="var(--wb-ink)" stroke-width="3" stroke-linejoin="round" fill="var(--wb-paper)" />
+    </svg>
+    <span>my workflow</span>
+  </div>
+  <div class="columns">
+    <div v-click="3" class="pillar">
+      <svg viewBox="0 0 48 48" fill="none">
+        <path d="M 38 18 A 15 15 0 0 0 10 20" stroke="var(--wb-red)" stroke-width="3.5" stroke-linecap="round" />
+        <path d="M 30 17 L 39 19 L 41 10" stroke="var(--wb-red)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 10 30 A 15 15 0 0 0 38 28" stroke="var(--wb-red)" stroke-width="3.5" stroke-linecap="round" />
+        <path d="M 18 31 L 9 29 L 7 38" stroke="var(--wb-red)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>review loop</span>
+    </div>
+    <div v-click="4" class="pillar">
+      <svg viewBox="0 0 48 48" fill="none">
+        <rect x="4" y="8" width="40" height="32" rx="3" stroke="var(--wb-green)" stroke-width="3.5" />
+        <path d="M 4 16 L 44 16" stroke="var(--wb-green)" stroke-width="3" />
+        <path d="M 15 28 L 21 34 L 33 22" stroke="var(--wb-green)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>real app e2e verification</span>
+    </div>
+    <div v-click="5" class="pillar">
+      <svg viewBox="0 0 48 48" fill="none">
+        <path d="M 24 6 C 13 6 8 14 9 22 C 10 28 15 31 16 37 L 32 37 C 33 31 38 28 39 22 C 40 14 35 6 24 6 Z" stroke="var(--wb-violet)" stroke-width="3.5" stroke-linejoin="round" />
+        <path d="M 18 43 L 30 43" stroke="var(--wb-violet)" stroke-width="3.5" stroke-linecap="round" />
+      </svg>
+      <span>continuous improvement (retro)</span>
+    </div>
+  </div>
+  <div v-click="2" class="base" />
+</div>
+
+<style>
+.temple {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 3.2rem;
+}
+.roof {
+  position: relative;
+  width: 38rem;
+  height: 5rem;
+}
+.roof svg {
+  width: 100%;
+  height: 100%;
+}
+.roof span {
+  position: absolute;
+  left: 50%;
+  bottom: 0.6rem;
+  translate: -50% 0;
+  font-family: 'Caveat', cursive;
+  font-size: 1.7rem;
+  color: var(--wb-ink-soft);
+  white-space: nowrap;
+}
+.columns {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 0.4rem;
+}
+.pillar {
+  width: 9.5rem;
+  height: 13rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0 0.6rem;
+  border: 2.5px solid var(--wb-ink);
+  border-radius: 0.4rem 0.4rem 0.2rem 0.2rem;
+  background: repeating-linear-gradient(90deg, transparent 0 1.9rem, var(--wb-grid) 1.9rem 2.05rem);
+}
+.pillar svg {
+  width: 3.2rem;
+  padding: 0.2rem;
+  background: var(--wb-paper);
+}
+.pillar span {
+  padding: 0.2rem 0.3rem;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  background: var(--wb-paper);
+}
+.base {
+  width: 40rem;
+  height: 1rem;
+  margin-top: 0.4rem;
+  border: 2.5px solid var(--wb-ink);
+  border-radius: 0.2rem;
+}
+</style>
+
+---
 title: Where are you?
 ---
 
@@ -3183,4 +3300,84 @@ title: Where are you?
   font-size: 1.3rem;
   color: var(--wb-ink-soft);
 }
+</style>
+
+---
+title: Thank you
+---
+
+<div class="thanks">
+  <img src="/me.png" alt="" class="me-wave">
+  <div class="words">
+    <span class="big">Thank you!</span>
+    <span class="small">for your time</span>
+  </div>
+</div>
+
+<div class="mottos">
+  <span v-click="1">Stay focused</span>
+  <span v-click="2">Stay in the loop</span>
+  <span v-click="3">Stay <span class="circled">human<svg viewBox="0 0 120 50" fill="none" preserveAspectRatio="none"><path d="M 92 6 C 60 -2 12 4 6 24 C 0 44 50 50 88 44 C 118 38 120 14 96 8 C 84 5 70 5 62 7" stroke="var(--wb-red)" stroke-width="3" stroke-linecap="round" /></svg></span></span>
+</div>
+
+<style>
+.thanks {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+.me-wave {
+  width: 9rem;
+  rotate: -6deg;
+}
+.words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.big {
+  font-family: 'Caveat', cursive;
+  font-size: 6rem;
+  line-height: 1;
+  color: var(--wb-violet);
+  rotate: -3deg;
+}
+.small {
+  margin-left: 0.5rem;
+  font-size: 1.5rem;
+  color: var(--wb-ink-soft);
+}
+.mottos {
+  position: absolute;
+  right: 3rem;
+  bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  rotate: -6deg;
+}
+.mottos span {
+  font-family: 'Caveat', cursive;
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--wb-ink);
+  white-space: nowrap;
+}
+.mottos .circled {
+  position: relative;
+  font-size: inherit;
+}
+.circled svg {
+  position: absolute;
+  inset: -0.35rem -0.55rem -0.25rem -0.45rem;
+  width: calc(100% + 1rem);
+  height: calc(100% + 0.6rem);
+  pointer-events: none;
+}
+.mottos span:nth-child(2) { margin-right: 0.8rem; }
+.mottos span:nth-child(3) { margin-right: 0.3rem; }
 </style>
