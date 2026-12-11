@@ -3035,3 +3035,152 @@ title: Several tickets at once
   color: var(--wb-ink-soft);
 }
 </style>
+
+---
+title: Where are you?
+---
+
+<StageTitle>Where are you?</StageTitle>
+
+<div class="journey" :class="{ dim: $clicks >= 6 }">
+  <div v-click="2" class="stairs">
+    <svg viewBox="0 0 768 240" fill="none">
+      <path d="M 0 220 H 96 V 194 H 192 V 168 H 288 V 142 H 384 V 116 H 480 V 90 H 576 V 64 H 672 V 38 H 768" stroke="var(--wb-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span class="step" style="left: 48px; top: 220px">make no mistakes</span>
+    <span class="step" style="left: 144px; top: 194px">plan mode</span>
+    <span class="step" style="left: 240px; top: 168px">borrowed skills</span>
+    <span class="step" style="left: 336px; top: 142px">review loop</span>
+    <span class="step" style="left: 432px; top: 116px">evidence</span>
+    <span class="step" style="left: 528px; top: 90px">retros on autopilot</span>
+    <span class="step" style="left: 624px; top: 64px">skills of my own</span>
+    <span class="step" style="left: 720px; top: 38px">the pipeline</span>
+    <img src="/me.png" alt="" class="me-top">
+    <span class="for-now">me, for now</span>
+  </div>
+  <div v-click="3" class="pin"><span>you?</span></div>
+  <p v-click="4" class="ok">no step is wrong: it's all learning</p>
+  <p v-click="5" class="next">what do you need for the next step?</p>
+</div>
+
+<div v-click="6" class="yours">
+  <span class="big">Make it yours</span>
+  <span class="small">I only trust this process because it's how I work</span>
+</div>
+
+<style>
+.journey {
+  position: relative;
+  width: 48rem;
+  height: 22rem;
+  margin: 1.5rem auto 0;
+  transition: opacity 0.5s ease;
+}
+.journey.dim {
+  opacity: 0.08;
+}
+.stairs {
+  position: absolute;
+  left: 0;
+  top: 5rem;
+  width: 768px;
+  height: 240px;
+}
+.stairs svg {
+  width: 100%;
+  height: 100%;
+}
+.step {
+  position: absolute;
+  width: 5.6rem;
+  translate: -50% -100%;
+  padding-bottom: 0.3rem;
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.me-top {
+  position: absolute;
+  left: 720px;
+  top: 14px;
+  width: 3rem;
+  translate: -50% -100%;
+}
+.for-now {
+  position: absolute;
+  left: 720px;
+  top: -36px;
+  translate: -50% -100%;
+  font-family: 'Caveat', cursive;
+  font-size: 1.1rem;
+  color: var(--wb-ink-soft);
+  white-space: nowrap;
+}
+.pin {
+  position: absolute;
+  left: 48px;
+  top: calc(5rem + 220px - 2.6rem);
+  translate: -50% -100%;
+  animation: climb 9s ease-in-out infinite;
+}
+.pin span {
+  display: block;
+  translate: -50% 0;
+  padding: 0.1rem 0.6rem;
+  font-family: 'Caveat', cursive;
+  font-size: 1.4rem;
+  color: var(--wb-orange);
+  border: 2.5px solid var(--wb-orange);
+  border-radius: 0.8rem 0.8rem 0.8rem 0.1rem;
+  background: var(--wb-orange-fill);
+}
+@keyframes climb {
+  0.0% { transform: translate(0px, 0px); }
+  16.7% { transform: translate(96px, -26px); }
+  33.3% { transform: translate(192px, -52px); }
+  50.0% { transform: translate(288px, -78px); }
+  66.7% { transform: translate(384px, -104px); }
+  83.3% { transform: translate(480px, -130px); }
+  100.0% { transform: translate(576px, -156px); }
+}
+.ok,
+.next {
+  position: absolute;
+  margin: 0;
+  font-family: 'Caveat', cursive;
+  font-size: 1.8rem;
+}
+.ok {
+  left: 0;
+  top: 0.5rem;
+  color: var(--wb-green);
+  rotate: -2deg;
+}
+.next {
+  right: 0;
+  bottom: 0;
+  color: var(--wb-orange);
+  rotate: -2deg;
+}
+.yours {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.yours .big {
+  font-family: 'Caveat', cursive;
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--wb-violet);
+  rotate: -3deg;
+}
+.yours .small {
+  font-size: 1.3rem;
+  color: var(--wb-ink-soft);
+}
+</style>
